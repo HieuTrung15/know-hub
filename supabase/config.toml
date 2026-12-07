@@ -1,0 +1,19 @@
+project_id = "know-hub"
+
+[experimental]
+stack = true
+
+[db]
+major_version = 17
+health_timeout = "3m"
+
+[db.seed]
+enabled = false
+
+[auth]
+site_url = "http://127.0.0.1:5173"
+additional_redirect_urls = ["http://localhost:5173"]
+enable_signup = false
+
+[auth.email]
+enabled = true

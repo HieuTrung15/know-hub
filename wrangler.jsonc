@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "personal-ai-knowledge-hub",
+  "main": "platforms/cloudflare/worker.ts",
+  "compatibility_date": "2026-08-20",
+  "workers_dev": true,
+  "ai": { "binding": "AI" },
+  "vars": { "APP_ENV": "production", "AI_PROVIDER": "cloudflare", "AI_MODEL": "@cf/openai/gpt-oss-20b" },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": true },
+  "queues": {
+    "producers": [{ "queue": "knowledge-hub-jobs", "binding": "JOBS" }],
+    "consumers": [{ "queue": "knowledge-hub-jobs", "max_batch_size": 5, "max_batch_timeout": 1, "max_retries": 3, "max_concurrency": 2 }]
+  },
+  "triggers": { "crons": ["* * * * *"] }
+}

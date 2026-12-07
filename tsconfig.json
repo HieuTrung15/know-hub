@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "ES2023", "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node", "vite/client"], "module": "ESNext", "moduleResolution": "Bundler",
+    "strict": true, "jsx": "react-jsx", "noEmit": true, "skipLibCheck": true,
+    "verbatimModuleSyntax": true, "resolveJsonModule": true,
+    "baseUrl": ".", "paths": { "@/*": ["./src/*"] }
+  },
+  "include": ["src", "shared", "server", "platforms", "scripts", "tests", "*.ts"]
+}
